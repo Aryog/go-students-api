@@ -1,0 +1,10 @@
+*.exe
+*.out
+*.bin
+*.log
+*.lock
+*.test
+*.swp
+*.DS_Store
+
+.env
