@@ -13,6 +13,7 @@ import (
 
 	"github.com/Aryog/students-api/internal/config"
 	"github.com/Aryog/students-api/internal/http/handlers/student"
+	"github.com/Aryog/students-api/internal/storage/sqlite"
 )
 
 func main() {
@@ -20,6 +21,11 @@ func main() {
 	cfg := config.MustLoadConfig()
 
 	// database setup
+	_, err := sqlite.New(cfg)
+	if err != nil {
+		log.Fatalf("Failed to connect to the database %s", err.Error())
+	}
+	slog.Info("Database connected successfully", slog.String("env", cfg.Env), slog.String("version", "1.0.0"))
 
 	// setup router
 	router := http.NewServeMux()
