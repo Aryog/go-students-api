@@ -29,3 +29,24 @@ func New(cfg *config.Config) (*Sqlite, error) {
 
 	return &Sqlite{DB: db}, nil
 }
+
+func (s *Sqlite) CreateStudent(name string, email string, age int) (int64, error){
+
+	stmt, err := s.DB.Prepare("INSERT INTO students (name, email, age) VALUES(?, ?, ?)")
+	if err != nil {
+		return 0, err
+	} 
+	defer stmt.Close()
+
+	result, err := stmt.Exec(name, email, age)
+	if err != nil {
+		return 0, err
+	}
+
+	lastId, err := result.LastInsertId()
+	if err != nil {
+		return 0, err
+	}
+
+	return lastId, nil
+}

@@ -21,7 +21,7 @@ func main() {
 	cfg := config.MustLoadConfig()
 
 	// database setup
-	_, err := sqlite.New(cfg)
+	storage, err := sqlite.New(cfg)
 	if err != nil {
 		log.Fatalf("Failed to connect to the database %s", err.Error())
 	}
@@ -29,7 +29,7 @@ func main() {
 
 	// setup router
 	router := http.NewServeMux()
-	router.HandleFunc("POST /api/students", student.New())
+	router.HandleFunc("POST /api/students", student.New(storage))
 
 	// setup server
 	server := &http.Server{
