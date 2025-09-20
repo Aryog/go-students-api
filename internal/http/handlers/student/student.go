@@ -83,3 +83,19 @@ func GetById(storage storage.Storage) http.HandlerFunc {
 
 	}
 }
+
+func GetAll(storage storage.Storage) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		slog.Info("Getting all students")
+
+		students, err := storage.GetStudents()
+
+		if err != nil {
+			slog.Error("Error getting students", slog.String("error", err.Error()))
+			response.WriteJSON(w, http.StatusInternalServerError, err)
+			return
+		}
+
+		response.WriteJSON(w, http.StatusOK, students)
+	}
+}
