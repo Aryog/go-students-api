@@ -113,3 +113,11 @@ func (s *Sqlite) DeleteStudentById(id int64) error {
 	}
 	return nil
 }
+
+func (s *Sqlite) UpdateStudentById(id int64, name string, email string, age int) error {
+	_, err := s.DB.Exec("UPDATE students SET name = ?, email = ?, age = ? WHERE id = ?", name, email, age, id)
+	if err != nil {
+		return err
+	}
+	return nil
+}
