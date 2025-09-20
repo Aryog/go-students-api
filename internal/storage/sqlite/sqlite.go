@@ -106,3 +106,10 @@ func (s *Sqlite) GetStudents() ([]types.Student, error) {
 	return students, nil
 }
 
+func (s *Sqlite) DeleteStudentById(id int64) error {
+	_, err := s.DB.Exec("DELETE FROM students WHERE id = ?", id)
+	if err != nil {
+		return err
+	}
+	return nil
+}
