@@ -3,6 +3,7 @@ package student
 import (
 	"encoding/json"
 	"errors"
+	"strconv"
 	"fmt"
 	"io"
 	"log/slog"
@@ -49,5 +50,36 @@ func New(storage storage.Storage) http.HandlerFunc {
 		}
 
 		response.WriteJSON(w, http.StatusCreated, map[string]int64{"id": lastId})
+	}
+}
+
+
+func GetById(storage storage.Storage) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+
+		id := r.PathValue("id")
+		slog.Info("Getting a student", slog.String("id", id))
+
+		if id == "" {
+			response.WriteJSON(w, http.StatusBadRequest, response.GeneralError(fmt.Errorf("invalid id")))
+			return
+		}
+
+		intId, err := strconv.ParseInt(id, 10, 64)
+		if err != nil {
+			response.WriteJSON(w, http.StatusBadRequest, response.GeneralError(err))
+			return
+		}
+
+		student, e := storage.GetStudentById(intId)
+
+		if e != nil {
+			slog.Error("Error getting student", slog.String("id", id), slog.String("error", e.Error()))
+			response.WriteJSON(w, http.StatusInternalServerError, e)
+			return
+		}
+
+		response.WriteJSON(w, http.StatusOK, student)
+
 	}
 }
